@@ -1,8 +1,8 @@
 # BE 3.3 Roadmap
 
-Updated: 2026-12-09
+Updated: 2026-12-13
 
-Current release: [BE 3.3](https://github.com/no-square/a2eg/releases/tag/v3.3). Source snapshot: [3.3 source release](https://github.com/no-square/a2eg/releases/tag/v3.3_sc). This document retains its existing `3_2_ROADMAP.md` URL so older links continue to work.
+Current release: [BE 3.3-HF1](https://github.com/no-square/a2eg/releases/tag/v3.3-HF1). Source snapshot: [3.3-HF1 source release](https://github.com/no-square/a2eg/releases/tag/v3.3-HF1_sc). This document retains its existing `3_2_ROADMAP.md` URL so older links continue to work.
 
 ## Status guide
 
@@ -74,6 +74,18 @@ Local steering recovery is not a navigation mesh, a clearance query or a guarant
 
 **Scope:** these are structural checks of five core globals and supported layouts. Undiscovered alternatives cannot be excluded after an incomplete search. Other client changes may require a new executable. No game function calls or game-memory writes are added by offset maintenance.
 
+## 3.3-HF1 - implemented, packaged and published
+
+- [x] Add Upper/Outer Reshanta (`Abyss_Reshanta_D`) to automatic world lookup and the PLANNER/MOBFARM map selectors.
+- [x] Supply a separate 4096 x 4096 local map with independent calibration; do not reuse Lower Reshanta bounds.
+- [x] Display 1,316 potential XY monster spawn locations covering 86 NPC IDs, with name/ID search. Static catalog markers do not prove live presence or known height.
+- [x] Enable world-bound Upper MOBFARM zones with live-target identity, range, life-state and input-ownership checks; bypass the ground-world material catalog as on Lower.
+- [x] Extend confirmed opposite-native-side Enemies (Abyss) display to Upper. This adds no automatic player combat.
+- [x] Build and publish the complete Windows package and separate source archive; prepare the cumulative update with the required `assets/maps/reshanta_upper` folder.
+- [ ] Verify player/spawn alignment, live Upper farming and enemy-display acceptance in game.
+
+The full HF1 installation does not need an older 3.1 base. The cumulative update retains that base requirement and must also include the new Upper folder. No missing resource spawns or heights were invented. This hotfix does not resolve the three-second unavailable-context investigation.
+
 ## Open investigations and live acceptance
 
 ### Priority 1 — unavailable-context stop
@@ -98,12 +110,14 @@ The reported log contained repeated temporary read interruptions and one timeout
 
 - [ ] Test complete/incomplete discovery, import, consent cancellation, failed recheck, stale process/world/profile and restart failure in game.
 - [ ] Verify settings/route preservation when updating existing 3.1/3.2/3.3 installations.
-- [ ] Update the illustrated PDF for the tested 3.3 interface; the older manual remains a reference.
+- [x] Update the [full English illustrated manual](BE-3.3-FULL-MANUAL-ILLUSTRATED-EN.pdf) for 3.3/HF1: 64 portrait pages, 34 chapters, 15 illustrated reference pages, FP-loop controls, offset check/apply/restart and Upper/Outer Reshanta.
+- [x] Check all PDF pages, text encoding, table bounds and chapter links. Label retained 3.1 screenshots explicitly as reference images.
+- [ ] Replace the dated reference screenshots with actual 3.3/HF1 interface captures when available; do not describe the existing illustrations as tested 3.3 screenshots.
 
 ## Distribution and offline evidence
 
-- [x] Publish the full 3.3 GitHub release and separate source snapshot.
-- [x] Prepare cumulative updates for installations retaining the full 3.1 assets; no intermediate hotfix chain is required.
+- [x] Publish the full 3.3-HF1 GitHub release and separate source snapshot; earlier 3.3 releases remain available.
+- [x] Prepare the cumulative 3.1/3.2/3.3-to-3.3-HF1 update for installations retaining the full 3.1 assets; no intermediate hotfix chain is required. Include the new Upper map folder even though unchanged base assets are omitted.
 - [x] Include matching EXE/PDB, a complete standalone parameter profile, language packs and dependency notices.
 - [x] Verify ZIP CRC, file hashes, EXE/PDB matching and inherited asset hashes; exclude personal settings/routes/logs/captures.
 - [x] Pass 130 route-runner and 65 route-store assertions for FP-loop work, plus 36 resolver assertions and 42 width/font/status layouts for candidate application.
@@ -114,6 +128,7 @@ These are scoped offline checks, not full gameplay certification. A clean rebuil
 
 - Mandatory walking between every resource pair or unconditional immediate takeoff.
 - A complete terrain pathfinder or guaranteed obstacle clearance.
-- Underwater Cypri/fish gathering or additional maps in this release.
+- Underwater Cypri/fish gathering.
+- Further maps beyond the four currently supported worlds; no additional map expansion is committed.
 - Automatic continuation after unresolved process/world changes.
 - Treating hidden/protected pages as readable or bypassing access restrictions.
