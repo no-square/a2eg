@@ -1,6 +1,6 @@
 # BE 3.3 Roadmap
 
-Updated: 2026-12-13
+Updated: 2026-12-14
 
 Current release: [BE 3.3-HF1](https://github.com/no-square/a2eg/releases/tag/v3.3-HF1). Source snapshot: [3.3-HF1 source release](https://github.com/no-square/a2eg/releases/tag/v3.3-HF1_sc). This document retains its existing `3_2_ROADMAP.md` URL so older links continue to work.
 
@@ -85,6 +85,32 @@ Local steering recovery is not a navigation mesh, a clearance query or a guarant
 - [ ] Verify player/spawn alignment, live Upper farming and enemy-display acceptance in game.
 
 The full HF1 installation does not need an older 3.1 base. The cumulative update retains that base requirement and must also include the new Upper folder. No missing resource spawns or heights were invented. This hotfix does not resolve the three-second unavailable-context investigation.
+
+## Planned functional additions - approved 2026-12-14
+
+These items are approved roadmap work, not implemented features or a release-date commitment.
+
+### Route queue
+
+- [ ] Create and edit an ordered queue of saved routes, with per-entry repetition and an explicit end-of-queue action.
+- [ ] Finish the current entry before starting the next; preserve each route's gathering mode, FP rules and required recorded actions.
+- [ ] Validate world, route availability and a usable connection between entries. Do not invent a safe passage or silently change worlds.
+- [ ] Provide queue start/pause/resume/stop controls and stop or hold on an invalid entry instead of skipping required actions blindly.
+
+### Automatic recovery after a manual pause
+
+- [ ] Add a configurable inactivity timeout after manual interruption; resume automatically when it expires, without asking the user to confirm each continuation.
+- [ ] Restart the timeout when further manual input occurs. Resume only with game focus, released controls, valid input and the same confirmed character/world context.
+- [ ] Continue the previously paused activity only when its ownership and prerequisites are still valid. For routes, rejoin the nearest admissible segment without skipping required gathering/travel events.
+- [ ] An explicit Stop cancels pending automatic recovery. Death, changed context, failed input, another active controller or bag protection must not be bypassed by the timer.
+
+### Inventory-full protection
+
+- [ ] Read trustworthy current bag capacity/free slots and expose an enable switch with a configurable minimum-free-slot threshold.
+- [ ] When the threshold is reached, finish or safely interrupt the current action, release owned input and pause gathering/farming/route work before further collection requests.
+- [ ] Show the inventory-related pause reason; unknown or stale capacity must not be treated as available space.
+- [ ] Keep inventory protection latched until capacity and the selected recovery policy allow continuation; a manual-pause timeout must not override it.
+- [ ] Do not add automatic sale, discard or decomposition as part of this protection.
 
 ## Open investigations and live acceptance
 
